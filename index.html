@@ -6,7 +6,7 @@
   <title>PixelSpline | WACV 2027</title>
   <meta name="description" content="PixelSpline: continuous space-time video super-resolution using long-context encoding and endpoint-anchored shared pixel trajectories. WACV 2027, Clemson University.">
   <meta name="author" content="Wanqi Yuan, Nianyi Li">
-  <meta name="theme-color" content="#a93448">
+  <meta name="theme-color" content="#14213D">
   <link rel="canonical" href="https://wanqiyuan.github.io/PixelSpline/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PixelSpline | WACV 2027">
@@ -26,7 +26,16 @@
 <body>
 <a class="skip-link" href="#abstract">Skip to content</a>
 <header class="hero" id="top">
-  <p class="venue">WACV 2027</p>
+  <svg class="hero-art" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sunset" x1="0" x2="1"><stop offset="0" stop-color="#F56600"/><stop offset=".5" stop-color="#D93A2B"/><stop offset="1" stop-color="#7B3FA0"/></linearGradient></defs>
+    <g fill="none" stroke="url(#sunset)" stroke-width="2" stroke-linecap="round">
+      <path class="spline s1" d="M-20 330C240 330 260 90 520 120S860 360 1120 150 1380 60 1460 80"/>
+      <path class="spline s2" d="M-20 380C300 400 380 180 640 210S940 400 1180 250 1400 170 1460 190"/>
+      <path class="spline s3" d="M-20 260C180 240 300 40 560 50S900 260 1100 70 1360 0 1460 10"/>
+    </g>
+    <g fill="#F56600"><circle cx="520" cy="120" r="5"/><circle cx="1120" cy="150" r="5" fill="#7B3FA0"/><circle cx="640" cy="210" r="4" fill="#D93A2B"/><circle cx="1180" cy="250" r="4" fill="#7B3FA0"/></g>
+  </svg>
+  <p class="venue"><span class="venue-pill">WACV 2027</span><span class="venue-meta">Orlando, Florida · January 4–8, 2027</span></p>
   <h1><span class="project-name">PixelSpline</span>: Continuous Space-Time Video Super-Resolution via Endpoint-Anchored Shared Pixel Trajectories</h1>
   <p class="authors">Wanqi Yuan<span aria-hidden="true"> · </span>Nianyi Li</p>
   <p class="affiliation">Clemson University</p>
@@ -34,9 +43,10 @@
   <div class="resource-links" aria-label="Paper resources">
     <span class="resource pending" aria-disabled="true">Paper <small>Coming soon</small></span>
     <span class="resource pending" aria-disabled="true">arXiv <small>Coming soon</small></span>
-    <span class="resource pending" aria-disabled="true">Code <small>Coming soon</small></span>
+    <a class="resource" href="https://github.com/WanqiYuan/PixelSpline_Code" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
   </div>
 </header>
+<nav class="section-nav" aria-label="Sections"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#trajectories">Trajectories</a><a href="#experiments">Experiments</a><a href="#video-results">Videos</a><a href="#qualitative">Qualitative</a><a href="#temporal">Temporal</a><a href="#bibtex">BibTeX</a></nav>
 <main>
   <section class="section soft" id="abstract"><div class="container reading">
     <h2>Abstract</h2><p>Existing continuous space-time video super-resolution methods often infer motion from only two endpoint frames and model the two motion directions independently, making them vulnerable to ambiguous correspondence and inconsistent trajectories. We introduce a continuous STVSR framework that combines long-context encoding, continuous HR feature lifting, and an endpoint-anchored PixelSpline. Long-range observations provide more reliable endpoint representations, while continuous upsampling constructs detailed appearance features directly on the requested HR grid. PixelSpline explicitly models each pixel&#x27;s motion as a single continuous trajectory shared by both endpoints. Using this trajectory, our method warps endpoint colors into a coarse intermediate frame and aligns the HR features for residual reconstruction. Experiments across spatial and temporal upsampling settings demonstrate that the proposed framework offers a favorable quality–efficiency trade-off.</p>
@@ -50,6 +60,23 @@
       <div><h3>Continuous feature upsampling</h3><p>Scale-aware continuous filters construct appearance features directly on the requested high-resolution grid.</p></div>
       <div><h3>Shared pixel trajectories</h3><p>One endpoint-anchored curve describes each matched point’s motion from both endpoints and guides RGB and feature transport.</p></div>
     </div>
+    <h3 id="trajectories">Pixel trajectories in space–time</h3>
+    <p>Chaining the predicted splines from one frame pair to the next follows a point through the whole clip. Each curve below is one such track on a 4× spatial / 8× temporal GoPro result. Left: the x–y–t volume, with time running into the screen. Right: the reconstructed frames with the same points and their recent paths. Color encodes each point’s starting row.</p>
+    <div class="traj" id="traj" role="region" aria-roledescription="carousel" aria-label="PixelSpline trajectory visualizations">
+      <div class="traj-bar">
+        <div class="traj-tabs" role="tablist" aria-label="Scene"><button class="traj-tab" type="button" role="tab" aria-selected="true" aria-controls="traj-slide-0" id="traj-tab-0"><span class="traj-num">01</span><span class="traj-name">GOPR0384_11_00</span><span class="traj-progress" aria-hidden="true"><i></i></span></button><button class="traj-tab" type="button" role="tab" aria-selected="false" aria-controls="traj-slide-1" id="traj-tab-1"><span class="traj-num">02</span><span class="traj-name">GOPR0384_11_05</span><span class="traj-progress" aria-hidden="true"><i></i></span></button><button class="traj-tab" type="button" role="tab" aria-selected="false" aria-controls="traj-slide-2" id="traj-tab-2"><span class="traj-num">03</span><span class="traj-name">GOPR0385_11_01</span><span class="traj-progress" aria-hidden="true"><i></i></span></button></div>
+        <div class="traj-ctrl">
+          <button class="traj-btn" type="button" id="traj-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="traj-btn" type="button" id="traj-toggle" aria-label="Pause" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <button class="traj-btn" type="button" id="traj-next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="traj-viewport">
+        <div class="traj-track"><div class="traj-slide" role="tabpanel" id="traj-slide-0" aria-labelledby="traj-tab-0"><video muted playsinline preload="auto" poster="static/images/traj-gopro-0384-00.webp" width="1920" height="540" aria-label="GOPR0384_11_00: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0384-00.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="traj-slide" role="tabpanel" id="traj-slide-1" aria-labelledby="traj-tab-1"><video muted playsinline preload="metadata" poster="static/images/traj-gopro-0384-05.webp" width="1920" height="540" aria-label="GOPR0384_11_05: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0384-05.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="traj-slide" role="tabpanel" id="traj-slide-2" aria-labelledby="traj-tab-2"><video muted playsinline preload="metadata" poster="static/images/traj-gopro-0385-01.webp" width="1920" height="540" aria-label="GOPR0385_11_01: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0385-01.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></div>
+        <span class="traj-tag traj-tag-l">x–y–t volume</span><span class="traj-tag traj-tag-r">Output frames · tracked points</span>
+      </div>
+    </div>
+    <p class="caption center">Each scene plays once, then the view slides to the next and loops. A track ends when its point leaves the frame.</p>
   </section>
   <section class="section soft" id="experiments"><div class="container">
     <h2>Experiments</h2><h3>Quantitative results</h3>

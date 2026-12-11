@@ -20,13 +20,16 @@ Then visit http://localhost:8000/. No package installation or build step is requ
 - Seven video comparisons containing all 16 video files extracted from supplementary PPT slides 3–5, 7–8, and 10–11. The final two comparisons include V³. Source shape names and slide relationships establish the method labels.
 - All 16 videos displayed in dataset groups, automatic muted playback on a shared clock, continuous looping, global pause/replay controls, and copyable BibTeX.
 
+- Trajectory showcase under Method: three stitched clips (x–y–t volume left, output frames with tracked points right; `static/videos/traj-*.mp4`, 1920×540). One scene plays at a time; when it ends the view slides to the next and wraps around. Tabs, arrows, pause, and swipe switch scenes.
+- WACV 2027 Orlando theme: navy type with an orange → coral → violet accent gradient, matching the poster palette. Colors are CSS variables at the top of `static/css/index.css`.
+
 `static/css/index.css` and `static/js/index.js` control the layout and interactions. The page uses no external runtime scripts, analytics, or font services. Existing unused template assets remain untouched.
 
 ## Add next
 
 1. **Final paper PDF:** place at `static/pdfs/pixelspline.pdf`, replace the disabled Paper resource in `index.html` with a link, and add `citation_pdf_url` when the published URL is known.
 2. **arXiv URL:** replace the disabled arXiv resource with the real abstract URL.
-3. **Research code repository:** replace the disabled Code resource with the actual model repository. The project-page repository is not presented as model code.
+3. **Research code repository:** done. The Code button links to https://github.com/WanqiYuan/PixelSpline_Code.
 4. **Author links:** names are intentionally plain text for now.
 5. **Final proceedings metadata:** extend the BibTeX with pages/DOI once available.
 6. **Optional additional media:** a narrated overview video, extra datasets/scales, and checkpoint/download links can be added when supplied.

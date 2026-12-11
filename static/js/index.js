@@ -92,3 +92,70 @@ document.querySelector('#copy-bibtex').addEventListener('click', async () => {
     feedback.textContent = 'Citation selected. Press Ctrl+C (or Command+C) to copy.';
   }
 });
+
+
+// ---------------------------------------------------------------- trajectory showcase
+// One scene plays at a time; when it ends the track slides to the next scene and wraps around.
+(() => {
+  const root = document.querySelector('#traj');
+  if (!root) return;
+  const track = root.querySelector('.traj-track');
+  const slides = [...root.querySelectorAll('.traj-slide')];
+  const vids = slides.map(slide => slide.querySelector('video'));
+  const tabs = [...root.querySelectorAll('.traj-tab')];
+  const bars = tabs.map(tab => tab.querySelector('.traj-progress i'));
+  const toggle = root.querySelector('#traj-toggle');
+  const n = slides.length;
+  let cur = 0, userPaused = false, visible = false;
+
+  function sync() {
+    const video = vids[cur];
+    if (visible && !userPaused) video.play().catch(() => {});
+    else video.pause();
+    toggle.setAttribute('aria-pressed', String(userPaused));
+    toggle.setAttribute('aria-label', userPaused ? 'Play' : 'Pause');
+  }
+  function show(i, focusTab) {
+    i = (i + n) % n;
+    vids[cur].pause();
+    cur = i;
+    track.style.transform = `translateX(${-100 * i}%)`;
+    slides.forEach((slide, k) => { slide.classList.toggle('is-active', k === i); slide.setAttribute('aria-hidden', String(k !== i)); });
+    tabs.forEach((tab, k) => { tab.setAttribute('aria-selected', String(k === i)); tab.tabIndex = k === i ? 0 : -1; });
+    bars.forEach((bar, k) => { bar.style.transform = `scaleX(${k < i ? 1 : 0})`; });
+    try { vids[i].currentTime = 0; } catch { /* metadata not loaded yet */ }
+    vids[i].preload = 'auto';
+    vids[(i + 1) % n].preload = 'auto';     // warm the next scene so the hand-over is seamless
+    if (focusTab) tabs[i].focus();
+    sync();
+  }
+  vids.forEach((video, k) => {
+    video.muted = true;
+    video.addEventListener('ended', () => { if (k === cur) show(cur + 1); });
+  });
+  (function tick() {
+    const video = vids[cur];
+    if (visible && video.duration) bars[cur].style.transform = `scaleX(${Math.min(1, video.currentTime / video.duration)})`;
+    requestAnimationFrame(tick);
+  })();
+  tabs.forEach((tab, k) => tab.addEventListener('click', () => show(k)));
+  root.querySelector('.traj-tabs').addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); show(cur + 1, true); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); show(cur - 1, true); }
+  });
+  root.querySelector('#traj-prev').addEventListener('click', () => show(cur - 1));
+  root.querySelector('#traj-next').addEventListener('click', () => show(cur + 1));
+  toggle.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  // swipe on touch screens
+  let x0 = null;
+  const viewport = root.querySelector('.traj-viewport');
+  viewport.addEventListener('pointerdown', event => { x0 = event.clientX; });
+  viewport.addEventListener('pointerup', event => {
+    if (x0 === null) return;
+    const dx = event.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+  // play only while the showcase is on screen
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
+  show(0);
+})();
