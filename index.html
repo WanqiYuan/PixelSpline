@@ -35,7 +35,7 @@
     </g>
     <g fill="#F56600"><circle cx="520" cy="120" r="5"/><circle cx="1120" cy="150" r="5" fill="#7B3FA0"/><circle cx="640" cy="210" r="4" fill="#D93A2B"/><circle cx="1180" cy="250" r="4" fill="#7B3FA0"/></g>
   </svg>
-  <p class="venue"><span class="venue-pill">WACV 2027</span><span class="venue-meta">Orlando, Florida · January 4–8, 2027</span></p>
+  <p class="venue"><span class="venue-pill">WACV 2027</span></p>
   <h1><span class="project-name">PixelSpline</span>: Continuous Space-Time Video Super-Resolution via Endpoint-Anchored Shared Pixel Trajectories</h1>
   <p class="authors">Wanqi Yuan<span aria-hidden="true"> · </span>Nianyi Li</p>
   <p class="affiliation">Clemson University</p>
@@ -67,7 +67,6 @@
         <div class="traj-tabs" role="tablist" aria-label="Scene"><button class="traj-tab" type="button" role="tab" aria-selected="true" aria-controls="traj-slide-0" id="traj-tab-0"><span class="traj-num">01</span><span class="traj-name">GOPR0384_11_00</span><span class="traj-progress" aria-hidden="true"><i></i></span></button><button class="traj-tab" type="button" role="tab" aria-selected="false" aria-controls="traj-slide-1" id="traj-tab-1"><span class="traj-num">02</span><span class="traj-name">GOPR0384_11_05</span><span class="traj-progress" aria-hidden="true"><i></i></span></button><button class="traj-tab" type="button" role="tab" aria-selected="false" aria-controls="traj-slide-2" id="traj-tab-2"><span class="traj-num">03</span><span class="traj-name">GOPR0385_11_01</span><span class="traj-progress" aria-hidden="true"><i></i></span></button></div>
         <div class="traj-ctrl">
           <button class="traj-btn" type="button" id="traj-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="traj-btn" type="button" id="traj-toggle" aria-label="Pause" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
           <button class="traj-btn" type="button" id="traj-next" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
@@ -75,8 +74,12 @@
         <div class="traj-track"><div class="traj-slide" role="tabpanel" id="traj-slide-0" aria-labelledby="traj-tab-0"><video muted playsinline preload="auto" poster="static/images/traj-gopro-0384-00.webp" width="1920" height="540" aria-label="GOPR0384_11_00: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0384-00.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="traj-slide" role="tabpanel" id="traj-slide-1" aria-labelledby="traj-tab-1"><video muted playsinline preload="metadata" poster="static/images/traj-gopro-0384-05.webp" width="1920" height="540" aria-label="GOPR0384_11_05: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0384-05.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="traj-slide" role="tabpanel" id="traj-slide-2" aria-labelledby="traj-tab-2"><video muted playsinline preload="metadata" poster="static/images/traj-gopro-0385-01.webp" width="1920" height="540" aria-label="GOPR0385_11_01: x-y-t volume with PixelSpline trajectories (left) and output frames with tracked points (right)"><source src="static/videos/traj-gopro-0385-01.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></div>
         <span class="traj-tag traj-tag-l">x–y–t volume</span><span class="traj-tag traj-tag-r">Output frames · tracked points</span>
       </div>
+      <div class="traj-seekbar">
+        <button class="traj-btn" type="button" id="traj-toggle" aria-label="Pause" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <input class="traj-seek" id="traj-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Playback position">
+        <span class="traj-time" id="traj-time" aria-hidden="true">0:00 / 0:00</span>
+      </div>
     </div>
-    <p class="caption center">Each scene plays once, then the view slides to the next and loops. A track ends when its point leaves the frame.</p>
   </section>
   <section class="section soft" id="experiments"><div class="container">
     <h2>Experiments</h2><h3>Quantitative results</h3>

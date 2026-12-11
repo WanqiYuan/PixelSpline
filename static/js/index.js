@@ -106,11 +106,21 @@ document.querySelector('#copy-bibtex').addEventListener('click', async () => {
   const bars = tabs.map(tab => tab.querySelector('.traj-progress i'));
   const toggle = root.querySelector('#traj-toggle');
   const n = slides.length;
-  let cur = 0, userPaused = false, visible = false;
+  const seek = root.querySelector('#traj-seek');
+  const timeLabel = root.querySelector('#traj-time');
+  let cur = 0, userPaused = false, visible = false, scrubbing = false;
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function paint(video) {   // seek bar, time read-out and the active tab's progress line
+    const d = video.duration || 0, t = Math.min(video.currentTime, d), f = d ? t / d : 0;
+    bars[cur].style.transform = `scaleX(${f})`;
+    if (!scrubbing) seek.value = Math.round(f * 1000);
+    seek.style.setProperty('--p', `${(scrubbing ? seek.value / 10 : f * 100)}%`);
+    timeLabel.textContent = `${clock(t)} / ${clock(d)}`;
+  }
 
   function sync() {
     const video = vids[cur];
-    if (visible && !userPaused) video.play().catch(() => {});
+    if (visible && !userPaused && !scrubbing) video.play().catch(() => {});
     else video.pause();
     toggle.setAttribute('aria-pressed', String(userPaused));
     toggle.setAttribute('aria-label', userPaused ? 'Play' : 'Pause');
@@ -131,11 +141,11 @@ document.querySelector('#copy-bibtex').addEventListener('click', async () => {
   }
   vids.forEach((video, k) => {
     video.muted = true;
-    video.addEventListener('ended', () => { if (k === cur) show(cur + 1); });
+    video.addEventListener('ended', () => { if (k === cur && !scrubbing) show(cur + 1); });
   });
   (function tick() {
     const video = vids[cur];
-    if (visible && video.duration) bars[cur].style.transform = `scaleX(${Math.min(1, video.currentTime / video.duration)})`;
+    if (visible) paint(video);
     requestAnimationFrame(tick);
   })();
   tabs.forEach((tab, k) => tab.addEventListener('click', () => show(k)));
@@ -146,6 +156,18 @@ document.querySelector('#copy-bibtex').addEventListener('click', async () => {
   root.querySelector('#traj-prev').addEventListener('click', () => show(cur - 1));
   root.querySelector('#traj-next').addEventListener('click', () => show(cur + 1));
   toggle.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  // drag the bar to scrub: playback holds while dragging and resumes on release (unless paused)
+  seek.addEventListener('input', () => {
+    const video = vids[cur];
+    if (!scrubbing) { scrubbing = true; video.pause(); }
+    if (video.duration) video.currentTime = Math.min(video.duration - 0.05, seek.value / 1000 * video.duration);
+    paint(video);
+  });
+  const release = () => { if (!scrubbing) return; scrubbing = false; sync(); };
+  seek.addEventListener('change', release);
+  seek.addEventListener('pointerup', release);
+  seek.addEventListener('keyup', release);
+  seek.addEventListener('blur', release);
   // swipe on touch screens
   let x0 = null;
   const viewport = root.querySelector('.traj-viewport');
