@@ -28,7 +28,7 @@ Then visit http://localhost:8000/. No package installation or build step is requ
 ## Add next
 
 1. **Final paper PDF:** place at `static/pdfs/pixelspline.pdf`, replace the disabled Paper resource in `index.html` with a link, and add `citation_pdf_url` when the published URL is known.
-2. **arXiv URL:** replace the disabled arXiv resource with the real abstract URL.
+2. **arXiv URL:** done. The arXiv button links to https://arxiv.org/abs/2611.06870, and the BibTeX block uses the arXiv `@misc` entry for now.
 3. **Research code repository:** done. The Code button links to https://github.com/WanqiYuan/PixelSpline_Code.
 4. **Author links:** names are intentionally plain text for now.
 5. **Final proceedings metadata:** extend the BibTeX with pages/DOI once available.
